@@ -108,13 +108,13 @@
       <form action="search.php"  method="POST">
       <div class="form-group">
         <label>Ville:</label>
-        <input name="login" type="text" class="form-control" placeholder="Entrez la ville">
+        <input name="ville" type="text" class="form-control" placeholder="Entrez la ville">
           </div>
       
 	 
 	 
 	 
-        <input type="submit" name="search" class="btn btn-outline-light" value="Rechercher"/>
+        <input type="submit" name="actionsearch" class="btn btn-outline-light" value="Rechercher"/>
      <button type="reset" class="btn btn-outline-light">Annuler</button>
    
     </form>
@@ -143,6 +143,7 @@ if(!empty($_GET['action3']))
                       <th>Nom</th>
                       <th>Prénom</th>
                       <th>Ville</th>
+					   <th>Sexe</th>
                       <th>Photo</th>
                     
                     </tr>
@@ -158,6 +159,7 @@ if(!empty($_GET['action3']))
                               echo "<td>$row[1]</td>";
                               echo "<td>$row[2]</td>";
                               echo "<td>$row[3]</td>";
+							  echo "<td>$row[5]</td>";
                               echo "<td><img src='$row[4]'    width='100'   height='100'  /></td>";
                               echo "<td><a href='search.php?action4=$row[0]'><img src='images/delete.png'  width='50'  height='50'  /></a></td>"; 
                               echo "<td><a href='update.php?actiontest=ok&cid=$row[0]&cnom=$row[1]&cprenom=$row[2]&cville=$row[3]&cphoto=$row[4]'><img src='images/update.png'  width='50'  height='50'  /></a></td>"; 
@@ -203,6 +205,78 @@ if(!empty($_GET['action4']))
 }
 
 
+
+// action search
+
+
+if(!empty($_POST['actionsearch']))
+{
+    $city=$_POST['ville'];
+    $curstudents= Tstutents::GetStudentsByCity($city);
+    
+    
+   ?> 
+     <div class="container mt-4">
+            <div class="row">
+                
+                
+                <table class="table table-striped table-bordered">
+                  <thead>
+                    <tr>
+                      <th>Nom</th>
+                      <th>Prénom</th>
+                      <th>Ville</th>
+					   <th>Sexe</th>
+                      <th>Photo</th>
+                    
+                    </tr>
+                  </thead>
+                  <tbody>
+                      
+              <?php      
+                        // parcourir le curseur (whiel fetch)
+              
+                        while ($row = $curstudents->fetch()) 
+                                 {
+                            echo "<tr>";
+                              echo "<td>$row[1]</td>";
+                              echo "<td>$row[2]</td>";
+                              echo "<td>$row[3]</td>";
+							  echo "<td>$row[5]</td>";
+                              echo "<td><img src='$row[4]'    width='100'   height='100'  /></td>";
+                              echo "<td><a href='search.php?action4=$row[0]'><img src='images/delete.png'  width='50'  height='50'  /></a></td>"; 
+                              echo "<td><a href='update.php?actiontest=ok&cid=$row[0]&cnom=$row[1]&cprenom=$row[2]&cville=$row[3]&cphoto=$row[4]'><img src='images/update.png'  width='50'  height='50'  /></a></td>"; 
+                      
+                             echo "</tr>";
+                            
+                                 }
+              
+              // fermer le curseur :
+                                 $curstudents->closeCursor();
+              
+              
+              
+                             ?>        
+                      
+                      
+                      
+                      
+                      
+                  
+              
+                      
+                  </tbody>
+                </table>
+            </div>
+        </div>
+
+
+
+
+
+<?php    
+    
+}
 
 
 ?>

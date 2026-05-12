@@ -118,8 +118,16 @@ class Tstutents {
     }
     
     
+    // getstudentsByCity
+    static function GetStudentsByCity($city)
+    {
+      $req="select * from student where ville='$city'";
+        
+        $cur= Dataaccess::selection($req);
     
-    
+        return $cur;
+        
+    }
     
     
     
