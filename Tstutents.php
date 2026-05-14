@@ -128,6 +128,55 @@ class Tstutents {
         return $cur;
         
     }
+
+
+
+    // GetStudentsPagination
+static function GetStudentsPagination($page)
+{
+    // nombre d'étudiants par page
+    $limit = 3;
+
+    // calcul du premier élément
+    $offset = ($page - 1) * $limit;
+
+    // requête SQL
+    $req = "SELECT * FROM student LIMIT $offset, $limit";
+
+    // exécution
+    $cur = Dataaccess::selection($req);
+
+    return $cur;
+}
+
+// GetTotalPages
+static function GetTotalPages()
+{
+    // requête SQL
+    $req = "SELECT COUNT(*) FROM student";
+
+    // exécution de la requête
+    $cur = Dataaccess::selection($req);
+
+    // nombre total d'étudiants
+    $totalStudents = 0;
+
+    // lecture du curseur
+    while($row = $cur->fetch())
+    {
+        $totalStudents = $row[0];
+    }
+
+    // nombre d'étudiants par page
+    $limit = 3;
+
+    // calcul du nombre total de pages
+    $totalPages = ceil($totalStudents / $limit);
+
+    return $totalPages;
+}
+
+
     
     
     
