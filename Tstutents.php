@@ -177,6 +177,17 @@ static function GetTotalPages()
 }
 
 
+
+ // récupérer les villes
+    static function GetCities()
+    {
+        $req = "select distinct ville from student";
+
+        $cur = Dataaccess::selection($req);
+
+        return $cur;
+    }
+
     
     
     
