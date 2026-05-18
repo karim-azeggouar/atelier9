@@ -188,7 +188,16 @@ static function GetTotalPages()
         return $cur;
     }
 
-    
+    // GetStudentsBySexe
+static function GetStudentsBySexe($sexe)
+{
+    $req = "select * from student where sexe='$sexe'";
+
+    $cur = Dataaccess::selection($req);
+
+    return $cur;
+}
+
     
     
     
